@@ -1,0 +1,80 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Admin {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Package {
+  id                String          @id @default(cuid())
+  trackingCode      String          @unique
+  status            PackageStatus   @default(PENDING)
+  productName       String
+  productType       String
+  weight            String
+  dimensions        String
+  declaredValue     String
+  senderName        String
+  senderAddress     String
+  senderCity        String
+  senderCountry     String
+  recipientName     String
+  recipientAddress  String
+  recipientCity     String
+  recipientCountry  String
+  recipientPhone    String?
+  recipientEmail    String?
+  origin            String
+  destination       String
+  serviceType       ServiceType     @default(STANDARD)
+  currentLocation   String
+  currentLat        Float
+  currentLng        Float
+  estimatedDelivery String
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+  history           TrackingEvent[]
+
+  @@map("packages")
+}
+
+model TrackingEvent {
+  id          String   @id @default(cuid())
+  packageId   String
+  package     Package  @relation(fields: [packageId], references: [id], onDelete: Cascade)
+  status      String
+  location    String
+  description String
+  lat         Float
+  lng         Float
+  createdAt   DateTime @default(now())
+
+  @@map("tracking_events")
+}
+
+enum PackageStatus {
+  PENDING
+  IN_TRANSIT
+  OUT_FOR_DELIVERY
+  DELIVERED
+  ON_HOLD
+  CANCELLED
+}
+
+enum ServiceType {
+  EXPRESS
+  STANDARD
+  ECONOMY
+  OVERNIGHT
+  FREIGHT
+}
