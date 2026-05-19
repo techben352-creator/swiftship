@@ -32,9 +32,10 @@ export default function LiveMap({
   // OpenStreetMap embed URL with bounding box
   // bbox = left,bottom,right,top
   const offset = 3
-  const bbox = `${lng - offset},${lat - offset},${lng + offset},${lat + offset}`
-  const mapUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${lat},${lng}`
-
+  const safeLat = lat ?? 0
+  const safeLng = lng ?? 0
+  const bbox = `${safeLng - offset},${safeLat - offset},${safeLng + offset},${safeLat + offset}`
+  const mapUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${safeLat},${safeLng}`
   return (
     <div className="livemap">
 
@@ -69,24 +70,29 @@ export default function LiveMap({
       </div>
 
       {/* ── Coordinates row ───────────────── */}
+     
       <div className="livemap-coords">
-        <div className="livemap-coord">
-          <span className="livemap-coord-label">Latitude</span>
-          <span className="livemap-coord-value">{lat.toFixed(4)}°</span>
+       <div className="livemap-coord">
+       <span className="livemap-coord-label">Latitude</span>
+       <span className="livemap-coord-value">
+       {lat != null ? lat.toFixed(4) : "N/A"}°
+        </span>
         </div>
-        <div className="livemap-coord-divider" />
-        <div className="livemap-coord">
-          <span className="livemap-coord-label">Longitude</span>
-          <span className="livemap-coord-value">{lng.toFixed(4)}°</span>
-        </div>
-        <div className="livemap-coord-divider" />
-        <div className="livemap-coord">
-          <span className="livemap-coord-label">Status</span>
-          <span className="livemap-coord-value text-orange">
-            {status.replace(/_/g, " ")}
-          </span>
-        </div>
+       <div className="livemap-coord-divider" />
+       <div className="livemap-coord">
+       <span className="livemap-coord-label">Longitude</span>
+       <span className="livemap-coord-value">
+       {lng != null ? lng.toFixed(4) : "N/A"}°
+       </span>
       </div>
+       <div className="livemap-coord-divider" />
+       <div className="livemap-coord">
+      <span className="livemap-coord-label">Status</span>
+      <span className="livemap-coord-value text-orange">
+      {status.replace(/_/g, " ")}
+      </span>
+    </div>
+    </div>
 
       {/* ── Open in Google Maps link ───────── */}
       

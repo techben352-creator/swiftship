@@ -290,9 +290,9 @@ export default function AdminDashboard({
                         📍 {pkg.currentLocation}
                       </div>
                       <div className="admin-table-meta">
-                        {pkg.currentLat.toFixed(2)}°,{" "}
-                        {pkg.currentLng.toFixed(2)}°
-                      </div>
+                         {pkg.currentLat != null ? pkg.currentLat.toFixed(2) : "0.00"}°,{" "}
+                         {pkg.currentLng != null ? pkg.currentLng.toFixed(2) : "0.00"}°
+                      </div> 
                     </td>
 
                     {/* Status */}
